@@ -1,0 +1,11 @@
+# Secrets
+MatchaApp/Config/Secrets.swift
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.build/
+
+# SPM
+.package.resolved
