@@ -12,6 +12,20 @@ struct Review: Codable, Identifiable {
     var notes: String?
     var photoUrls: [String]
     let createdAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case userId = "user_id"
+        case spotId = "spot_id"
+        case drinkName = "drink_name"
+        case priceRating = "price_rating"
+        case tasteRating = "taste_rating"
+        case presentationRating = "presentation_rating"
+        case tasteTags = "taste_tags"
+        case notes
+        case photoUrls = "photo_urls"
+        case createdAt = "created_at"
+    }
 }
 
 struct NewReview: Encodable {
@@ -24,4 +38,16 @@ struct NewReview: Encodable {
     let tasteTags: [String]
     let notes: String?
     let photoUrls: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case userId = "user_id"
+        case spotId = "spot_id"
+        case drinkName = "drink_name"
+        case priceRating = "price_rating"
+        case tasteRating = "taste_rating"
+        case presentationRating = "presentation_rating"
+        case tasteTags = "taste_tags"
+        case notes
+        case photoUrls = "photo_urls"
+    }
 }

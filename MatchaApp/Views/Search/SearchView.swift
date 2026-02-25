@@ -41,7 +41,20 @@ struct SearchView: View {
                     Spacer()
                     ProgressView().tint(Color.matchaOlive)
                     Spacer()
-                } else if vm.results.isEmpty && !vm.cityQuery.isEmpty {
+                } else if let error = vm.errorMessage {
+                    Spacer()
+                    VStack(spacing: 8) {
+                        Image(systemName: "exclamationmark.triangle")
+                            .font(.largeTitle)
+                            .foregroundStyle(Color.stoneGrey)
+                        Text(error)
+                            .font(.matchaCaption)
+                            .foregroundStyle(Color.stoneGrey)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 32)
+                    }
+                    Spacer()
+                } else if vm.hasSearched && vm.results.isEmpty {
                     Spacer()
                     VStack(spacing: 8) {
                         Image(systemName: "cup.and.saucer")

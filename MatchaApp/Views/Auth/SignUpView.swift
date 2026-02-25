@@ -16,12 +16,12 @@ struct SignUpView: View {
 
                 VStack(spacing: 12) {
                     TextField("Username", text: $vm.username)
+                        .textInputAutocapitalization(.never)
                         .matchaTextField()
-                        .autocapitalization(.none)
                     TextField("Email", text: $vm.email)
-                        .matchaTextField()
                         .keyboardType(.emailAddress)
-                        .autocapitalization(.none)
+                        .textInputAutocapitalization(.never)
+                        .matchaTextField()
                     SecureField("Password (min 6 characters)", text: $vm.password)
                         .matchaTextField()
                 }

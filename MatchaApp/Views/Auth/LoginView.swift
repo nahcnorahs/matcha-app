@@ -16,9 +16,9 @@ struct LoginView: View {
 
                 VStack(spacing: 12) {
                     TextField("Email", text: $vm.email)
-                        .matchaTextField()
                         .keyboardType(.emailAddress)
-                        .autocapitalization(.none)
+                        .textInputAutocapitalization(.never)
+                        .matchaTextField()
                     SecureField("Password", text: $vm.password)
                         .matchaTextField()
                 }

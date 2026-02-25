@@ -29,15 +29,13 @@ class AuthViewModel {
                 email: email,
                 password: password
             )
-            if let userId = response.user?.id {
-                let user = AppUser(
-                    id: userId,
-                    username: username,
-                    tasteProfile: [],
-                    createdAt: Date()
-                )
-                try await SupabaseService.shared.upsertUser(user)
-            }
+            let user = AppUser(
+                id: response.user.id,
+                username: username,
+                tasteProfile: [],
+                createdAt: Date()
+            )
+            try await SupabaseService.shared.upsertUser(user)
         } catch {
             errorMessage = error.localizedDescription
         }

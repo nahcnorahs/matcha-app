@@ -16,8 +16,20 @@ class AppState {
         for await (event, session) in await SupabaseService.shared.client.auth.authStateChanges {
             switch event {
             case .signedIn:
-                if let userId = session?.user.id {
-                    currentUser = try? await SupabaseService.shared.fetchUser(id: userId)
+                if let authUser = session?.user {
+                    if let profile = try? await SupabaseService.shared.fetchUser(id: authUser.id) {
+                        currentUser = profile
+                    } else {
+                        // No profile row yet — create a minimal one
+                        let fallback = AppUser(
+                            id: authUser.id,
+                            username: authUser.email?.components(separatedBy: "@").first ?? "user",
+                            tasteProfile: [],
+                            createdAt: Date()
+                        )
+                        try? await SupabaseService.shared.upsertUser(fallback)
+                        currentUser = fallback
+                    }
                 }
             case .signedOut:
                 currentUser = nil

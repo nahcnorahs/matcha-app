@@ -5,14 +5,14 @@ import Foundation
 struct FoursquareLocation: Codable {
     let address: String?
     let locality: String?
-    let lat: Double
-    let lng: Double
 }
 
 struct FoursquareVenue: Codable {
-    let fsqId: String
+    let fsqPlaceId: String
     let name: String
     let location: FoursquareLocation
+    let latitude: Double
+    let longitude: Double
 
     func toSpot() -> Spot {
         Spot(
@@ -20,9 +20,9 @@ struct FoursquareVenue: Codable {
             name: name,
             address: location.address,
             city: location.locality ?? "",
-            lat: location.lat,
-            lng: location.lng,
-            foursquareId: fsqId,
+            lat: latitude,
+            lng: longitude,
+            foursquareId: fsqPlaceId,
             verified: true,
             lastRefreshedAt: Date(),
             createdAt: Date()
@@ -37,8 +37,10 @@ struct FoursquareResponse: Codable {
 // MARK: - Foursquare Service
 
 class FoursquareService {
-    private let baseURL = "https://api.foursquare.com/v3"
+    private let baseURL = "https://places-api.foursquare.com"
     private let apiKey = Secrets.foursquareAPIKey
+
+    private let fields = "fsq_place_id,name,location,latitude,longitude"
 
     func searchMatcha(lat: Double, lng: Double, radius: Int = 5000) async throws -> [FoursquareVenue] {
         var components = URLComponents(string: "\(baseURL)/places/search")!
@@ -47,7 +49,7 @@ class FoursquareService {
             .init(name: "ll", value: "\(lat),\(lng)"),
             .init(name: "radius", value: "\(radius)"),
             .init(name: "limit", value: "50"),
-            .init(name: "categories", value: "13035")
+            .init(name: "fields", value: fields)
         ]
         return try await performRequest(url: components.url!)
     }
@@ -57,15 +59,17 @@ class FoursquareService {
         components.queryItems = [
             .init(name: "query", value: "matcha"),
             .init(name: "near", value: city),
-            .init(name: "limit", value: "50")
+            .init(name: "limit", value: "50"),
+            .init(name: "fields", value: fields)
         ]
         return try await performRequest(url: components.url!)
     }
 
     private func performRequest(url: URL) async throws -> [FoursquareVenue] {
         var request = URLRequest(url: url)
-        request.setValue(apiKey, forHTTPHeaderField: "Authorization")
+        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("2025-06-17", forHTTPHeaderField: "X-Places-Api-Version")
 
         let (data, _) = try await URLSession.shared.data(for: request)
         let decoder = JSONDecoder()

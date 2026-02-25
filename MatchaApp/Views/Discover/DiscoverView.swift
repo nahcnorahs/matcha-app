@@ -4,7 +4,7 @@ struct DiscoverView: View {
     @Binding var showLogSheet: Bool
     @Binding var prefilledSpot: Spot?
     @State private var vm = DiscoverViewModel()
-    @State private var locationService = LocationService()
+    @StateObject private var locationService = LocationService()
     @Environment(AppState.self) var appState
     @State private var selectedSpot: Spot?
 

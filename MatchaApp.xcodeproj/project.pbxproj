@@ -14,9 +14,22 @@
 		99AC34FA2F49786A00DE0A1C /* MatchaApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MatchaApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		99AC35712F4985AC00DE0A1C /* Exceptions for "MatchaApp" folder in "MatchaApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 99AC34F92F49786A00DE0A1C /* MatchaApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		99AC34FC2F49786A00DE0A1C /* MatchaApp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				99AC35712F4985AC00DE0A1C /* Exceptions for "MatchaApp" folder in "MatchaApp" target */,
+			);
 			path = MatchaApp;
 			sourceTree = "<group>";
 		};
@@ -258,6 +271,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MatchaApp/Info.plist;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "-";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "-";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -295,6 +311,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MatchaApp/Info.plist;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "-";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "-";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
